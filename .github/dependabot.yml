@@ -4,7 +4,27 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      gradle-updates:
+        patterns:
+          - "*"
+      gradle-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+    ignore:
+      # Keep JavaFX compatible with the application's Java 21 runtime.
+      - dependency-name: "org.openjfx:*"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "daily"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
