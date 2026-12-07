@@ -4,33 +4,44 @@ on:
   push:
     branches-ignore:
       - master
+permissions:
+  contents: read
+
 jobs:
   build_linux:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: 21.0.1
+          java-version: '21'
+          check-latest: true
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
         run: ./gradlew jpackage -PinstallerType=deb
-      - uses: actions/upload-artifact@v4
+      - name: Verify dependency graph generation
+        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          cache-provider: external
+          dependency-graph: generate-and-upload
+          validate-wrappers: true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Linux
           path: ./build/jpackage/mobtime*.deb
   build_windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: 21.0.1
+          java-version: '21'
+          check-latest: true
           java-package: jdk
           cache: 'gradle'
       - name: Download Wix
@@ -42,41 +53,43 @@ jobs:
       - name: Build with Gradle
         shell: powershell
         run: ./gradlew.bat jpackage -PinstallerType=msi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Windows
           path: build/jpackage/mobtime*.msi
   build_mac_amd64:
     runs-on: macos-15-intel
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: 21.0.1
+          java-version: '21'
+          check-latest: true
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
         run: ./gradlew jpackage -PinstallerType=pkg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-x86
           path: build/jpackage/mobtime-*.pkg
   build_mac_arm64:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Set up JDK
-        uses: actions/setup-java@v3
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: 21.0.1
+          java-version: '21'
+          check-latest: true
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
         run: ./gradlew jpackage -PinstallerType=pkg
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-arm64
           path: build/jpackage/mobtime*.pkg      
