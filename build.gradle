@@ -58,10 +58,10 @@ jlink {
     }
     jpackage {
         installerName = "${fileName}"
+        appVersion = '1.7.9'
         installerOptions = [
             '--description', 'Mob Timer for Mob Programming',
-            '--copyright', 'Copyright 2023 GreatWebGuy',
-            '--app-version', '1.7.9'
+            '--copyright', 'Copyright 2023 GreatWebGuy'
         ]
         installerType = installerTypeProvider.orNull
         if (installerType == 'msi') {
