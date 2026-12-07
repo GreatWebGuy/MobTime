@@ -61,7 +61,7 @@ jlink {
         installerOptions = [
             '--description', 'Mob Timer for Mob Programming',
             '--copyright', 'Copyright 2023 GreatWebGuy',
-            '--app-version', '1.7.8'
+            '--app-version', '1.7.9'
         ]
         installerType = installerTypeProvider.orNull
         if (installerType == 'msi') {
