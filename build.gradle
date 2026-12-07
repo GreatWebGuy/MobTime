@@ -46,7 +46,7 @@ dependencies {
     implementation "org.openjfx:javafx-fxml:21.0.1:${platform}"
     implementation "org.openjfx:javafx-media:21.0.1:${platform}"
     implementation 'org.kordamp.ikonli:ikonli-javafx:12.3.1'
-    implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.3.1'
+    implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0'
 }
 
 jlink {
