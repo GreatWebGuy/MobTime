@@ -10,13 +10,33 @@ For Timing Mob Sessions
 - Default time is 7 minutes
 - Click center of screen to start timer
 
-#### Toolbar
+### Installing on macOS
+
+The macOS installers are not yet signed or notarized. Until signing and
+notarization are set up, macOS may block the downloaded `.pkg` from opening.
+
+Download the installer from the [official MobTime releases](https://github.com/GreatWebGuy/MobTime/releases).
+Choose `aarch64` for Apple Silicon or `x86-64` for an Intel Mac. Before installing,
+open Terminal and remove quarantine from the downloaded **`.pkg` installer**,
+then open it:
+
+```sh
+xattr -d com.apple.quarantine "$HOME/Downloads/mobtime-macos-aarch64-1.7.9.pkg"
+open "$HOME/Downloads/mobtime-macos-aarch64-1.7.9.pkg"
+```
+
+Replace the example filename in both commands with the exact filename you
+downloaded, including its version and architecture. You can run these commands
+even when Finder will not open the installer. Complete the installation after
+the package opens.
+
+### Toolbar
  * Pause to pause current user
  * Skip to skip to the next user
  * Stop to stop rotate nag alarm or current users turn
  * Settings - Add/Remove users for named rotation and Skip/Reorders users 
  
-#### Secret Menu
+### Secret Menu
  * If a user is called `break` it will function as a break
  * If you add an environment variable such as `export MOBTIME_SCRIPT=/Users/jason-crow/{name}.py` it will run that file if it exists for current person
 
