@@ -18,8 +18,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: '21'
-          check-latest: true
+          java-version-file: .java-version
           cache: 'gradle'
       - name: Submit dependency graph for vulnerability alerts
         uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
@@ -60,8 +59,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: '21'
-          check-latest: true
+          java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
@@ -90,8 +88,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: '21'
-          check-latest: true
+          java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
       - name: Download Wix
@@ -127,8 +124,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: '21'
-          check-latest: true
+          java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
@@ -157,8 +153,7 @@ jobs:
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: 'temurin'
-          java-version: '21'
-          check-latest: true
+          java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
