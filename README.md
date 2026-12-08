@@ -93,10 +93,11 @@ with a version entered.
 
 1. Make sure everything intended for the release is merged into `master` and
    the platform builds are green.
-2. Choose the next semantic version and update all release data listed below.
-   Versions must agree; the workflow takes the version from the tag and does
-   not increment anything automatically.
-3. Merge the version updates into `master`. To smoke-test the installers
+2. Choose the next semantic version and write the release notes in
+   `release.md` (below). Nothing else needs editing: the tag drives the
+   installer version in `build.gradle` and the in-app version label at build
+   time.
+3. Merge the release-notes update into `master`. To smoke-test the installers
    first, download them from any branch build of the MobTime Build workflow.
 4. Tag the release and push the tag to start the release:
 
@@ -108,13 +109,18 @@ with a version entered.
    Or run the MobTime Release workflow manually from the Actions tab and
    enter the version (without the `v` prefix); it creates the tag for you.
 
-Update these files before tagging:
+Update this file before tagging:
 
 | File | Release data |
 | --- | --- |
-| [build.gradle](build.gradle) | Set `jlink.jpackage.appVersion` to the new version, such as `1.8.0`. This sets the application bundle and installer version. Update dependency versions here as needed. |
-| [application.fxml](src/main/resources/com/greatwebguy/application/application.fxml) | Update the visible version label, such as `v1.8.0`. |
-| [release.md](release.md) | Replace the previous release notes with the new version heading and a summary of the changes being released. |
+| [release.md](release.md) | Replace the previous release notes with a summary of the changes being released. Keep the heading as `## MobTime {{VERSION}}` — the workflow fills in the version from the tag. |
+
+The installer version (`jlink.jpackage.appVersion` in `build.gradle`) and the
+version label in the app (`application.fxml`) are set from the tag
+automatically: the workflow passes the tag version to Gradle
+(`-PmobtimeVersion`), and the build stamps it into the installer metadata and
+the UI. For local builds the version falls back to the default in
+`build.gradle` (or `MOBTIME_VERSION` if set).
 
 The workflow creates the public GitHub release using `release.md`, then builds
 and uploads the Linux DEB, Windows MSI, Intel Mac PKG, and Apple Silicon Mac
