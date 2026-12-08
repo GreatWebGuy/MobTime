@@ -49,12 +49,14 @@ the package opens.
 
 ### CI
 
-- Create a feature or maintenance branch from master or the current release branch.
+- Create a feature or maintenance branch from master.
 - Push changes to GitHub; Actions builds Windows, macOS, and Linux installers.
-- Open a PR into the release branch to consolidate changes for the next release.
-- Follow the release checklist below before merging the release branch into master.
+- Open a PR into master and merge when the platform builds pass. Merging to
+  master never publishes a release.
+- Releases are published by pushing a version tag; see the release checklist
+  below.
 
-Dependabot groups Gradle dependencies and build tools into one version-update PR,
+Dependabot checks weekly. It groups Gradle dependencies and build tools into one version-update PR,
 and GitHub Actions into another. Security updates are grouped separately for each
 ecosystem. JavaFX stays on the Java 21 compatible release line. Review the combined
 changes and wait for all platform builds to pass before merging.
@@ -84,38 +86,42 @@ graph to GitHub so Dependabot can alert on vulnerable Gradle dependencies.
 
 ## Releasing
 
-Use a release branch to collect all changes intended for a release. **Every push
-to `master`, including a merged PR, automatically runs the MobTime Release
-workflow and publishes or updates a GitHub release.** Keep work on feature,
-maintenance, or release branches until it is ready to publish.
+Releases are published from version tags, not from merges. **Merging to
+`master` never publishes a release.** The MobTime Release workflow runs only
+when a `v*` tag is pushed, or when it is started manually from the Actions tab
+with a version entered.
 
-1. Create a release branch from an up-to-date `master`, for example `release/1.7.9`.
-2. Consolidate all feature, fix, and Dependabot branches intended for this release
-   into that release branch. Resolve conflicts and review the combined changes.
-3. Choose the next semantic version and update all release data listed below.
-   Versions must agree; the workflow does not increment them automatically.
-4. Push the release branch and wait for all four CI checks to pass: `build_linux`,
-   `build_windows`, `build_mac_amd64`, and `build_mac_arm64`. Download the workflow
-   artifacts and smoke-test the installers on the target platforms.
-5. Open a PR from the release branch into `master`. Once reviewed and all required
-   checks pass, merge it to start the release automatically.
+1. Make sure everything intended for the release is merged into `master` and
+   the platform builds are green.
+2. Choose the next semantic version and update all release data listed below.
+   Versions must agree; the workflow takes the version from the tag and does
+   not increment anything automatically.
+3. Merge the version updates into `master`. To smoke-test the installers
+   first, download them from any branch build of the MobTime Build workflow.
+4. Tag the release and push the tag to start the release:
 
-Update these files on the release branch before merging:
+   ```sh
+   git tag v1.8.0
+   git push origin v1.8.0
+   ```
+
+   Or run the MobTime Release workflow manually from the Actions tab and
+   enter the version (without the `v` prefix); it creates the tag for you.
+
+Update these files before tagging:
 
 | File | Release data |
 | --- | --- |
-| [build.gradle](build.gradle) | Set `jlink.jpackage.appVersion` to the new version, such as `1.7.9`. This sets the application bundle and installer version. Update dependency versions here as needed. |
-| [.github/workflows/release-mobtime.yaml](.github/workflows/release-mobtime.yaml) | Set `version_semver` in the Version step to the same version without a `v` prefix. The workflow uses it for the release name, tag, and installer upload paths. |
-| [application.fxml](src/main/resources/com/greatwebguy/application/application.fxml) | Update the visible version label, such as `v1.7.9`. |
+| [build.gradle](build.gradle) | Set `jlink.jpackage.appVersion` to the new version, such as `1.8.0`. This sets the application bundle and installer version. Update dependency versions here as needed. |
+| [application.fxml](src/main/resources/com/greatwebguy/application/application.fxml) | Update the visible version label, such as `v1.8.0`. |
 | [release.md](release.md) | Replace the previous release notes with the new version heading and a summary of the changes being released. |
 
-After the merge, the workflow creates the `v<version>` tag and public GitHub
-release using `release.md`, then builds and uploads the Linux DEB, Windows MSI,
-Intel Mac PKG, and Apple Silicon Mac PKG. No manual tag creation, release creation,
-or installer upload is needed. Monitor the MobTime Release run in GitHub Actions
-and verify that all four installers appear on the release.
+The workflow creates the public GitHub release using `release.md`, then builds
+and uploads the Linux DEB, Windows MSI, Intel Mac PKG, and Apple Silicon Mac
+PKG. Monitor the MobTime Release run in GitHub Actions and verify that all
+four installers appear on the release.
 
 The release becomes public before the installers finish building, so assets
-appear as each platform completes. If a job fails, rerun the failed job and verify
-its upload. Running the workflow again with the same version updates the existing
-release rather than creating a new version.
+appear as each platform completes. If a job fails, rerun the failed job and
+verify its upload. Running the workflow again with the same version updates
+the existing release rather than creating a new version.
