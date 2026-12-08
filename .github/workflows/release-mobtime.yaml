@@ -34,6 +34,8 @@ jobs:
           else
             echo "version_semver=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
           fi
+      - name: Render release notes
+        run: sed "s/{{VERSION}}/${{ steps.version.outputs.version_semver }}/g" release.md > release-notes.md
       - name: Create release
         id: create_release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
@@ -42,7 +44,7 @@ jobs:
         with:
           tag_name: v${{ steps.version.outputs.version_semver }}
           name: MobTime v${{ steps.version.outputs.version_semver }}
-          body_path: release.md
+          body_path: release-notes.md
   build_linux:
     permissions:
       contents: write
@@ -59,7 +61,7 @@ jobs:
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=deb
+        run: ./gradlew jpackage -PinstallerType=deb -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Linux
@@ -96,7 +98,7 @@ jobs:
         run: ./wix311.exe /install /quiet /norestart
       - name: Build with Gradle
         shell: powershell
-        run: ./gradlew.bat jpackage -PinstallerType=msi
+        run: ./gradlew.bat jpackage -PinstallerType=msi -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Windows
@@ -126,7 +128,7 @@ jobs:
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg
+        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-amd64
@@ -156,7 +158,7 @@ jobs:
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg
+        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-arm64
