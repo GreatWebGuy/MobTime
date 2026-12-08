@@ -1,9 +1,10 @@
 name: MobTime Build
 
 on:
-  push:
-    branches-ignore:
+  pull_request:
+    branches:
       - master
+  workflow_dispatch:
 permissions:
   contents: read
 
