@@ -1,4 +1,4 @@
-## MobTime 1.7.9
+## MobTime {{VERSION}}
 
 * Update JavaFX to 21.0.13.1, including the fix for CVE-2024-20925 in javafx-media.
 * Update Ikonli to 12.4.0.
