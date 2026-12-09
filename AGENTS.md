@@ -27,6 +27,9 @@ When you need input on a decision:
 Then have a discussion.
 This formatting applies every time you present a decision, even a quick one — don't let a short or informal-feeling exchange skip it.
 
+## Branching
+All work happens directly on `master`. Don't create feature branches or PRs unless asked.
+
 ## Markdown
 Numbered lists in markdown files prefix every item with `1.`, not an incrementing sequence.
 
