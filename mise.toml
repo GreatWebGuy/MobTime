@@ -1,0 +1,10 @@
+[settings]
+# Use the Java version in .java-version, which CI also reads.
+idiomatic_version_file_enable_tools = ["java"]
+# JavaFX has no Windows ARM64 natives, so use an x64 JDK there too.
+arch = "x64"
+
+[tasks.run]
+description = "Build and run MobTime"
+run = "./gradlew run"
+run_windows = '.\gradlew.bat run'
