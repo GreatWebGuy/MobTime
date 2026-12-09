@@ -45,6 +45,15 @@ the package opens.
 
 [http://greatwebguy.github.io/MobTime/](http://greatwebguy.github.io/MobTime/)
 
+## Control from a terminal
+MobTime can be controlled from a terminal while it is running.
+Run the installed `MobTime` program with a command, for example `MobTime add-person Ann`, `MobTime start-timer` or `MobTime status`.
+`MobTime help` lists every command, and `MobTime start-mobtime` starts MobTime if it isn't running.
+Any other command says "MobTime is not running" when it isn't.
+MobTime listens on 127.0.0.1 only, and the CLI finds it through the file `~/.mobtime-control`.
+An MCP server for AI agents, with the same commands, is planned.
+See `InternalDocuments/microfeatures/mcp-and-cli.md` for details.
+
 ## Build
 
 ### CI

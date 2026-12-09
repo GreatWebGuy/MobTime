@@ -1,8 +1,10 @@
 package com.greatwebguy.application;
 
 import java.time.format.DateTimeFormatter;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -245,24 +247,44 @@ public final class Commands {
 
     /** The tools the MCP server offers, generated from the registry, one JSON object per line. */
     public static String mcpToolList() {
-        return ALL.stream().map(Commands::mcpTool).collect(Collectors.joining("\n"));
-    }
-
-    private static String mcpTool(Command command) {
-        return "{\"name\":" + json(command.name()) + ",\"description\":" + json(command.description())
-                + ",\"inputSchema\":" + inputSchema(command) + "}";
+        return ALL.stream()
+                .map(command -> {
+                    Map<String, Object> tool = new LinkedHashMap<>();
+                    tool.put("name", command.name());
+                    tool.put("description", command.description());
+                    tool.put("inputSchema", inputSchema(command));
+                    return toJson(tool);
+                })
+                .collect(Collectors.joining("\n"));
     }
 
     /** The JSON schema of a command's arguments, as the MCP tool input schema. */
-    public static String inputSchema(Command command) {
-        String properties = command.arguments().stream()
-                .map(a -> json(a.name()) + ":{\"type\":\"string\",\"description\":" + json(a.description()) + "}")
-                .collect(Collectors.joining(","));
-        String required = command.arguments().stream().map(a -> json(a.name())).collect(Collectors.joining(","));
-        return "{\"type\":\"object\",\"properties\":{" + properties + "},\"required\":[" + required + "]}";
+    public static Map<String, Object> inputSchema(Command command) {
+        Map<String, Object> properties = new LinkedHashMap<>();
+        for (Command.Argument argument : command.arguments()) {
+            Map<String, Object> property = new LinkedHashMap<>();
+            property.put("type", "string");
+            property.put("description", argument.description());
+            properties.put(argument.name(), property);
+        }
+        Map<String, Object> schema = new LinkedHashMap<>();
+        schema.put("type", "object");
+        schema.put("properties", properties);
+        schema.put(
+                "required",
+                command.arguments().stream().map(Command.Argument::name).toList());
+        return schema;
     }
 
-    private static String json(String text) {
-        return "\"" + text.replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
+    private static String toJson(Object value) {
+        if (value instanceof Map<?, ?> map) {
+            return map.entrySet().stream()
+                    .map(e -> toJson(e.getKey()) + ":" + toJson(e.getValue()))
+                    .collect(Collectors.joining(",", "{", "}"));
+        }
+        if (value instanceof List<?> list) {
+            return list.stream().map(Commands::toJson).collect(Collectors.joining(",", "[", "]"));
+        }
+        return "\"" + value.toString().replace("\\", "\\\\").replace("\"", "\\\"") + "\"";
     }
 }
