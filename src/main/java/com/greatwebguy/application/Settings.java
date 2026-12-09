@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
+import java.util.Locale;
 import java.util.stream.Collectors;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -136,7 +137,7 @@ public class Settings {
 
     public File getScript(People user) {
         String script = System.getenv("MOBTIME_SCRIPT");
-        return new File(script.replaceAll("\\{name\\}", user.getName().toLowerCase()));
+        return new File(script.replaceAll("\\{name\\}", user.getName().toLowerCase(Locale.ROOT)));
     }
 
     private void displayUserMessage() {
