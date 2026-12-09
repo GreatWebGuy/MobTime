@@ -1,5 +1,5 @@
 1. [x] build_and_test.sh
-2. [ ] mise
+2. [x] mise
 3. [ ] screen shot via approvaltests for mini window and 3 states of big window (red,green, yellow)
 4. [ ] updated dependencies
 5. [ ] check the release process
