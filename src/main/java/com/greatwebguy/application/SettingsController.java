@@ -76,7 +76,7 @@ public class SettingsController implements Initializable {
         timeSlider.valueProperty().addListener(new ChangeListener<Number>() {
             @Override
             public void changed(ObservableValue<? extends Number> observableValue, Number oldValue, Number newValue) {
-                int value = Math.round(newValue.intValue());
+                int value = newValue.intValue();
                 timeInput.setText(value + "");
                 Settings.instance().setStartTime(value);
             }
