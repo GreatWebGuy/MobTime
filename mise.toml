@@ -8,3 +8,8 @@ arch = "x64"
 description = "Build and run MobTime"
 run = "./gradlew run"
 run_windows = '.\gradlew.bat run'
+
+[tasks.test]
+description = "Compile and run all tests"
+run = "./gradlew build --console=plain"
+run_windows = '.\gradlew.bat build --console=plain'
