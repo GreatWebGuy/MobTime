@@ -76,13 +76,13 @@ graph to GitHub so Dependabot can alert on vulnerable Gradle dependencies.
 
 ### Package generation
 > MacOSX
-> ```./gradlew jpackage -PinstallerType=pkg```
+> ```mise run jpackage -- -PinstallerType=pkg```
 
 > Windows
-> ```gradlew.bat jpackage -PinstallerType=msi```
+> ```mise run jpackage -- -PinstallerType=msi```
 
 > Linux (Ubuntu)
-> ```./gradlew jpackage -PinstallerType=deb```
+> ```mise run jpackage -- -PinstallerType=deb```
 
 ## Releasing
 
