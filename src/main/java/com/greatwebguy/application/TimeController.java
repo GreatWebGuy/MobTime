@@ -149,12 +149,8 @@ public class TimeController implements Initializable {
             startTimer();
         } else {
             switch (timeline.getStatus()) {
-                case PAUSED:
-                    continueTimer();
-                    break;
-                default:
-                    pauseTimer();
-                    break;
+                case PAUSED -> continueTimer();
+                default -> pauseTimer();
             }
         }
     }
@@ -164,11 +160,8 @@ public class TimeController implements Initializable {
             startTimer();
         } else {
             switch (timeline.getStatus()) {
-                case PAUSED:
-                    continueTimer();
-                    break;
-                default:
-                    break;
+                case PAUSED -> continueTimer();
+                default -> {}
             }
         }
     }
