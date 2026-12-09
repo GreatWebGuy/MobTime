@@ -14,10 +14,6 @@ description = "Build a native installer (pass -PinstallerType=pkg|msi|deb after 
 run = "./gradlew jpackage"
 run_windows = '.\gradlew.bat jpackage'
 
-[tasks.tidy]
-description = "Format the code with Spotless and commit it as a refactoring"
-run = "./tools/tidy_code.sh"
-
 [tasks.test]
 description = "Compile and run all tests"
 run = "./gradlew build --console=plain"

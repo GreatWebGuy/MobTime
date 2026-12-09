@@ -10,7 +10,7 @@ MobTime is a desktop mob-programming timer written in JavaFX. It rotates through
 
 ## Common commands
 - Run locally: `./gradlew run`
-- Format the code and commit it as a refactoring: `mise run tidy`
+- Build, test and format the code: `./build_and_test.sh` (locally it runs Spotless apply first; on CI it only checks)
 - Build an installer: `mise run jpackage -- -PinstallerType=pkg` (macOS), `msi` (Windows), `deb` (Linux)
 
 ## CI and releases
