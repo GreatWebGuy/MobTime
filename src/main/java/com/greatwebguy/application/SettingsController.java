@@ -1,12 +1,10 @@
 package com.greatwebguy.application;
 
 import java.net.URL;
-import java.util.Collections;
 import java.util.ResourceBundle;
 import javafx.application.Platform;
 import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -141,12 +139,7 @@ public class SettingsController implements Initializable {
             public void handle(ActionEvent event) {
                 int selectedIdx = userList.getSelectionModel().getSelectedIndex();
                 if (selectedIdx != -1) {
-                    userList.getItems().remove(selectedIdx);
-                    if (Settings.instance().users.size() == 0) {
-                        Settings.instance().setCurrentUser(-1);
-                    } else if (Settings.instance().getCurrentUser() == selectedIdx) {
-                        Settings.instance().incrementCurrentUser();
-                    }
+                    Settings.instance().removeUser(selectedIdx);
                 }
             }
         });
@@ -176,40 +169,16 @@ public class SettingsController implements Initializable {
 
     private void addUser() {
         if (!userInput.getText().isBlank()) {
-            ObservableList<People> users = Settings.instance().users;
-            if (users.size() == 0) {
-                Settings.instance().setCurrentUser(0);
-            }
-            users.add(new People(userInput.getText()));
+            Settings.instance().addUser(userInput.getText());
             userInput.clear();
-            Settings.instance().updateUserDisplay();
         }
     }
 
     private void moveUser(String direction) {
-        ObservableList<People> users = Settings.instance().users;
         int selectedIdx = userList.getSelectionModel().getSelectedIndex();
-        int size = users.size();
-        int newPosition = 0;
-        if (size > 1 && selectedIdx > -1) {
-            if ("up".equals(direction)) {
-                newPosition = selectedIdx - 1;
-                if (newPosition < 0) {
-                    Collections.rotate(users, -1);
-                    newPosition = size - 1;
-                } else {
-                    Collections.swap(users, selectedIdx, newPosition);
-                }
-            } else {
-                newPosition = selectedIdx + 1;
-                if (newPosition > size - 1) {
-                    Collections.rotate(users, +1);
-                    newPosition = 0;
-                } else {
-                    Collections.swap(users, selectedIdx, newPosition);
-                }
-            }
-            userList.setItems(users);
+        int newPosition = Settings.instance().moveUser(selectedIdx, "up".equals(direction));
+        if (newPosition > -1) {
+            userList.setItems(Settings.instance().users);
             userList.getSelectionModel().select(newPosition);
         }
     }

@@ -9,6 +9,7 @@ import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
+import java.util.Collections;
 import java.util.Locale;
 import java.util.stream.Collectors;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -109,20 +110,77 @@ public class Settings {
         return users.get(index % users.size());
     }
 
-    private void displayNextUserMessage() {
-        People user = getUser(getCurrentUser() + 1);
-        if (user == null) {
-            talkerMessage.set("");
-            upNextMessage.set("");
-            return;
+    public People getTyper() {
+        return getUser(getCurrentUser());
+    }
+
+    // Talker is the person after the typer; "Next" is the one after the talker.
+    // Breaks are not people, so they are skipped.
+    public People getTalker() {
+        if (users.isEmpty()) {
+            return null;
         }
-        // Talker is the person after the typer; "Next" is the one after the talker.
-        // Breaks are not people, so they are skipped.
-        int index = getCurrentUser() + 1;
-        People talker = nextNonBreak(index);
+        return nextNonBreak(getCurrentUser() + 1);
+    }
+
+    public People getUpNext() {
+        People talker = getTalker();
+        return talker == null ? null : nextNonBreak(users.indexOf(talker) + 1);
+    }
+
+    private void displayNextUserMessage() {
+        People talker = getTalker();
+        People upNext = getUpNext();
         talkerMessage.set(talker == null ? "" : "Talker: " + talker.getName());
-        People upNext = talker == null ? null : nextNonBreak(users.indexOf(talker) + 1);
         upNextMessage.set(upNext == null ? "" : "Next: " + upNext.getName());
+    }
+
+    public void addUser(String name) {
+        if (!name.isBlank()) {
+            if (users.size() == 0) {
+                setCurrentUser(0);
+            }
+            users.add(new People(name));
+            updateUserDisplay();
+        }
+    }
+
+    public void removeUser(int index) {
+        users.remove(index);
+        if (users.size() == 0) {
+            setCurrentUser(-1);
+        } else if (getCurrentUser() == index) {
+            incrementCurrentUser();
+        }
+        updateUserDisplay();
+    }
+
+    /** Moves a user up or down, wrapping around at the ends. Returns the new position, or -1 if nothing moved. */
+    public int moveUser(int index, boolean up) {
+        int size = users.size();
+        if (size <= 1 || index < 0) {
+            return -1;
+        }
+        int newPosition;
+        if (up) {
+            newPosition = index - 1;
+            if (newPosition < 0) {
+                Collections.rotate(users, -1);
+                newPosition = size - 1;
+            } else {
+                Collections.swap(users, index, newPosition);
+            }
+        } else {
+            newPosition = index + 1;
+            if (newPosition > size - 1) {
+                Collections.rotate(users, +1);
+                newPosition = 0;
+            } else {
+                Collections.swap(users, index, newPosition);
+            }
+        }
+        updateUserDisplay();
+        return newPosition;
     }
 
     private People nextNonBreak(int startIndex) {
@@ -135,7 +193,7 @@ public class Settings {
         return null;
     }
 
-    private boolean isBreak(People user) {
+    public boolean isBreak(People user) {
         return "break".equalsIgnoreCase(user.getName());
     }
 

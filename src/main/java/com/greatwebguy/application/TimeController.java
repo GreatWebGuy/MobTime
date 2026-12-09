@@ -32,11 +32,12 @@ import javafx.stage.WindowEvent;
 import javafx.util.Duration;
 import org.kordamp.ikonli.javafx.FontIcon;
 
-public class TimeController implements Initializable {
+public class TimeController implements Initializable, TimerControl {
     private static final Logger LOGGER = System.getLogger(TimeController.class.getName());
 
     private Timeline timeline;
     private Timeline nag;
+    private static TimeController current;
 
     public static StringProperty timeMinutes = new SimpleStringProperty("Start");
     public static StringProperty paneColor = new SimpleStringProperty("-fx-background-color:#333333");
@@ -89,6 +90,7 @@ public class TimeController implements Initializable {
         assert nextTurnLabel != null
                 : "fx:id=\"nextTurnLabel\" was not injected: check your FXML file 'application.fxml'.";
         assert bottomPane != null : "fx:id=\"bottomPane\" was not injected: check your FXML file 'application.fxml'.";
+        current = this;
         Settings.instance().loadUsers();
         Settings.instance().loadTime();
         Settings.instance().loadMuteStatus();
@@ -171,21 +173,66 @@ public class TimeController implements Initializable {
     }
 
     private void muteButtonPressed() {
-        if (Settings.instance().isMuted()) {
-            Settings.instance().setMuted(false);
-            FontIcon icon = new FontIcon("fas-bell-slash");
-            icon.setIconColor(Color.WHITE);
-            muteButton.setGraphic(icon);
-            muteButton.setText("Mute");
-            Settings.instance().storeMuteStatus();
-        } else {
-            Settings.instance().setMuted(true);
-            FontIcon icon = new FontIcon("fas-bell");
-            icon.setIconColor(Color.WHITE);
-            muteButton.setGraphic(icon);
-            muteButton.setText("Unmute");
-            Settings.instance().storeMuteStatus();
+        setMuted(!Settings.instance().isMuted());
+    }
+
+    /** The timer of the running window, or null before the window exists. */
+    static TimerControl current() {
+        return current;
+    }
+
+    @Override
+    public TimerState state() {
+        if ("Rotate".equals(timeMinutes.get())) {
+            return TimerState.TIME_TO_ROTATE;
         }
+        if (timeline != null) {
+            Status status = timeline.getStatus();
+            if (status.equals(Status.PAUSED)) {
+                return TimerState.PAUSED;
+            }
+            if (status.equals(Status.RUNNING)) {
+                return TimerState.RUNNING;
+            }
+        }
+        return TimerState.STOPPED;
+    }
+
+    @Override
+    public void start() {
+        startButtonPressed();
+    }
+
+    @Override
+    public void pause() {
+        pauseTimer();
+    }
+
+    @Override
+    public void resume() {
+        if (timeline != null && timeline.getStatus().equals(Status.PAUSED)) {
+            continueTimer();
+        }
+    }
+
+    @Override
+    public void stop() {
+        resetTimer();
+    }
+
+    @Override
+    public void skip() {
+        skipButtonPressed();
+    }
+
+    @Override
+    public void setMuted(boolean muted) {
+        Settings.instance().setMuted(muted);
+        FontIcon icon = new FontIcon(muted ? "fas-bell" : "fas-bell-slash");
+        icon.setIconColor(Color.WHITE);
+        muteButton.setGraphic(icon);
+        muteButton.setText(muted ? "Unmute" : "Mute");
+        Settings.instance().storeMuteStatus();
     }
 
     private void showRotate() {
