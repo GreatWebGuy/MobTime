@@ -71,6 +71,7 @@ public class CliTest {
                 List.of(args),
                 new PrintStream(out, true, StandardCharsets.UTF_8),
                 new PrintStream(err, true, StandardCharsets.UTF_8));
-        return "exit " + exitCode + "\n" + out.toString(StandardCharsets.UTF_8) + err.toString(StandardCharsets.UTF_8);
+        String output = out.toString(StandardCharsets.UTF_8) + err.toString(StandardCharsets.UTF_8);
+        return "exit " + exitCode + "\n" + output.replace("\r\n", "\n"); // println writes \r\n on Windows
     }
 }
