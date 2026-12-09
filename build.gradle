@@ -72,6 +72,28 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
+// jDeploy runs MobTime as a plain jar on a Java runtime that already includes JavaFX,
+// so the jar lists its other dependencies in its manifest and leaves JavaFX out.
+def jdeployLibs = configurations.runtimeClasspath.filter { !it.name.startsWith('javafx-') }
+
+tasks.named('jar') {
+    manifest {
+        attributes(
+            'Main-Class': application.mainClass,
+            'Class-Path': jdeployLibs.collect { 'libs/' + it.name }.join(' ')
+        )
+    }
+}
+
+def copyJdeployLibs = tasks.register('copyJdeployLibs', Copy) {
+    from jdeployLibs
+    into layout.buildDirectory.dir('libs/libs')
+}
+
+tasks.named('jar') {
+    finalizedBy copyJdeployLibs
+}
+
 // Release version: the release workflow passes -PmobtimeVersion from the git
 // tag; MOBTIME_VERSION works too. The fallback is only for local/dev builds,
 // which are not published.

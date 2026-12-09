@@ -1,0 +1,37 @@
+{
+  "bin": {
+    "mobtime": "jdeploy-bundle/jdeploy.js"
+  },
+  "author": "GreatWebGuy",
+  "description": "Mob Timer for Mob Programming",
+  "main": "index.js",
+  "preferGlobal": true,
+  "repository": "https://github.com/GreatWebGuy/MobTime",
+  "version": "1.7.9",
+  "jdeploy": {
+    "jdk": false,
+    "generateLegacyBundles": false,
+    "javaVersion": "25",
+    "jar": "build/libs/MobTime.jar",
+    "javafx": true,
+    "title": "MobTime",
+    "args": [
+      "--enable-native-access=javafx.graphics,javafx.media"
+    ]
+  },
+  "dependencies": {
+    "command-exists-promise": "^2.0.2",
+    "node-fetch": "2.6.7",
+    "tar": "^4.4.8",
+    "yauzl": "^2.10.0",
+    "shelljs": "^0.8.4"
+  },
+  "license": "MIT",
+  "name": "mobtime",
+  "files": [
+    "jdeploy-bundle"
+  ],
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

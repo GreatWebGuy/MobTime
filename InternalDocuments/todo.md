@@ -9,4 +9,4 @@
 9. [x] cli for mobtime
 10. [x] only one instance of the gui running at a time. a second launch exits.
 11. [ ] mcp for mobtime (later; see InternalDocuments/microfeatures/mcp-and-cli.md)
-12. [ ] self-updating with velo
+12. [ ] self-updating with jDeploy (Velopack has no Java SDK; on the `jdeploy` branch)

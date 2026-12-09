@@ -4,7 +4,7 @@ MobTime is a desktop mob-programming timer written in JavaFX. It rotates through
 
 ## Stack
 - Java 25, JavaFX 25 (base, controls, graphics, fxml, media), Ikonli icons.
-- Gradle wrapper with the `org.beryx.jlink` plugin for native installers.
+- Gradle wrapper. Releases are packaged by jDeploy (`package.json`, `icon.png`), which also makes installed copies update themselves. The `org.beryx.jlink` plugin can still build local jpackage installers.
 - Module `com.greatwebguy.application`; main class `com.greatwebguy.application.MobTime`.
 - Source lives in `src/main/java/com/greatwebguy`, FXML and other resources in `src/main/resources/com/greatwebguy`, and installer packaging files in `src/main/deploy/package`.
 
@@ -15,6 +15,7 @@ MobTime is a desktop mob-programming timer written in JavaFX. It rotates through
 
 ## CI and releases
 - Pull requests into `master` run the BuildAndTest workflow (`.github/workflows/build-and-test.yaml`) on Windows, macOS, and Linux.
-- Releases come only from pushed `v*` tags (`release-mobtime.yaml`). Merging to `master` never publishes.
+- Releases come only from pushed `v*` tags (`release-mobtime.yaml`), which run the jDeploy GitHub Action. Merging to `master` never publishes.
+- Never delete the `jdeploy` tag: installed copies read it to find updates.
 - The tag sets the version. Don't hand-edit version numbers; update `release.md` notes before tagging.
 - Dependabot groups updates weekly. JavaFX stays on the Java 25 compatible line.
