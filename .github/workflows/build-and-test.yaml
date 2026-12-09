@@ -14,28 +14,29 @@ env:
 
 jobs:
   build:
-    name: Build ${{ matrix.name }}
+    # The job names must match the ruleset's required status checks.
+    name: ${{ matrix.check }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         include:
-          - name: Linux
+          - check: build_linux
             os: ubuntu-latest
             installer: deb
             artifact: MobTime-Linux
             path: ./build/jpackage/mobtime*.deb
-          - name: Windows
+          - check: build_windows
             os: windows-latest
             installer: msi
             artifact: MobTime-Windows
             path: build/jpackage/mobtime*.msi
-          - name: Mac Intel
+          - check: build_mac_amd64
             os: macos-15-intel
             installer: pkg
             artifact: MobTime-Mac-x86
             path: build/jpackage/mobtime-*.pkg
-          - name: Mac Apple Silicon
+          - check: build_mac_arm64
             os: macos-latest
             installer: pkg
             artifact: MobTime-Mac-arm64
