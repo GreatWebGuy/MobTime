@@ -1,4 +1,4 @@
-name: MobTime Build
+name: BuildAndTest
 
 on:
   push:

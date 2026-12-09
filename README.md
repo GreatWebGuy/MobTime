@@ -1,7 +1,7 @@
 # MobTime
 Mob timer written in JavaFX
 
-[![MobTime Build](https://github.com/GreatWebGuy/MobTime/actions/workflows/package-mobtime.yaml/badge.svg?branch=master)](https://github.com/GreatWebGuy/MobTime/actions/workflows/package-mobtime.yaml?query=branch%3Amaster)
+[![BuildAndTest](https://github.com/GreatWebGuy/MobTime/actions/workflows/build-and-test.yaml/badge.svg?branch=master)](https://github.com/GreatWebGuy/MobTime/actions/workflows/build-and-test.yaml?query=branch%3Amaster)
 
 For Timing Mob Sessions
 
@@ -98,7 +98,7 @@ with a version entered.
    installer version in `build.gradle` and the in-app version label at build
    time.
 3. Merge the release-notes update into `master`. To smoke-test the installers
-   first, download them from any branch build of the MobTime Build workflow.
+   first, download them from any branch build of the BuildAndTest workflow.
 4. Tag the release and push the tag to start the release:
 
    ```sh
