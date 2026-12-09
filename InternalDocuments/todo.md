@@ -7,6 +7,6 @@
 7. [x] clean old branches
 8. [x] tidy code
 9. [x] cli for mobtime
-10. [ ] only one instance of the gui running at a time. a second launch exits.
+10. [x] only one instance of the gui running at a time. a second launch exits.
 11. [ ] mcp for mobtime (later; see InternalDocuments/microfeatures/mcp-and-cli.md)
 12. [ ] self-updating with velo
