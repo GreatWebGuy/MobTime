@@ -33,8 +33,9 @@ Both offer the same capabilities, with the same names and the same results.
 
 1. Add a person to the rotation.
 1. Remove a person from the rotation.
-1. Move a person up or down in the order.
-1. Choose whose turn it is (set the typer).
+1. Add a break to the rotation. A break takes a turn like a person, but is never the talker or next.
+1. Move a person or break up or down in the order.
+1. Choose whose turn it is (set the typer). The talker always follows: it is the next person after the typer, skipping breaks, the same as in the window.
 
 ### Settings
 
@@ -45,7 +46,3 @@ Both offer the same capabilities, with the same names and the same results.
 
 1. Changing the window: showing or hiding it, or switching between the mini and main windows.
 1. The per-person scripts that run when a turn changes.
-
-## Open questions
-
-1. Should "choose whose turn it is" also set the talker, or does the talker always follow the typer?
