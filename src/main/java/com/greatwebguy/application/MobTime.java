@@ -2,6 +2,8 @@ package com.greatwebguy.application;
 
 import java.io.File;
 import java.io.RandomAccessFile;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.nio.channels.FileLock;
 import javafx.application.Application;
 import javafx.event.EventHandler;
@@ -23,6 +25,8 @@ import javafx.stage.StageStyle;
 import javafx.stage.WindowEvent;
 
 public class MobTime extends Application {
+    private static final Logger LOGGER = System.getLogger(MobTime.class.getName());
+
     private Stage miniTimer;
     private Stage mainStage;
 
@@ -47,7 +51,7 @@ public class MobTime extends Application {
                 }
             });
         } catch (Exception e) {
-            e.printStackTrace();
+            LOGGER.log(Level.ERROR, "Failed to start MobTime", e);
         }
     }
 

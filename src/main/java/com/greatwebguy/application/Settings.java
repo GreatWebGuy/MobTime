@@ -5,6 +5,8 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
 import java.util.Locale;
@@ -16,6 +18,8 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 
 public class Settings {
+    private static final Logger LOGGER = System.getLogger(Settings.class.getName());
+
     private static Settings settings = new Settings();
     private int DEFAULT_START = 7;
     private int startTime = DEFAULT_START;
@@ -162,7 +166,7 @@ public class Settings {
         try (PrintWriter out = new PrintWriter(path, StandardCharsets.UTF_8)) {
             out.println(Settings.instance().users.stream().map(People::getName).collect(Collectors.joining(",")));
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.ERROR, "Failed to store users", e);
         }
     }
 
@@ -186,7 +190,7 @@ public class Settings {
         try (PrintWriter out = new PrintWriter(path, StandardCharsets.UTF_8)) {
             out.println(Settings.instance().getStartTime());
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.ERROR, "Failed to store time", e);
         }
     }
 
@@ -207,7 +211,7 @@ public class Settings {
         try (PrintWriter out = new PrintWriter(path, StandardCharsets.UTF_8)) {
             out.println(Settings.instance().muted);
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.ERROR, "Failed to store mute status", e);
         }
     }
 

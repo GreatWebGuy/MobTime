@@ -1,6 +1,8 @@
 package com.greatwebguy.application;
 
 import java.io.IOException;
+import java.lang.System.Logger;
+import java.lang.System.Logger.Level;
 import java.net.URL;
 import java.time.format.DateTimeFormatter;
 import java.util.ResourceBundle;
@@ -31,6 +33,8 @@ import javafx.util.Duration;
 import org.kordamp.ikonli.javafx.FontIcon;
 
 public class TimeController implements Initializable {
+    private static final Logger LOGGER = System.getLogger(TimeController.class.getName());
+
     private Timeline timeline;
     private Timeline nag;
 
@@ -134,7 +138,7 @@ public class TimeController implements Initializable {
                 }
             });
         } catch (IOException e) {
-            e.printStackTrace();
+            LOGGER.log(Level.ERROR, "Failed to open window", e);
         }
     }
 
