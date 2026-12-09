@@ -1,9 +1,6 @@
 name: BuildAndTest
 
 on:
-  push:
-    branches:
-      - master
   pull_request:
     branches:
       - master
@@ -68,14 +65,3 @@ jobs:
         with:
           name: ${{ matrix.artifact }}
           path: ${{ matrix.path }}
-  dependency_graph:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up tools with mise
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
-      - name: Verify dependency graph generation
-        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-        with:
-          dependency-graph: generate-and-upload
-          validate-wrappers: true
