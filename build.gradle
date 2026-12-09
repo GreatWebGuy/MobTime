@@ -1,4 +1,5 @@
 import org.gradle.nativeplatform.platform.internal.DefaultNativePlatform
+import org.apache.tools.ant.filters.ReplaceTokens
 plugins {
     id 'application'
     id 'org.beryx.jlink'                 version '4.2.0'
@@ -49,6 +50,16 @@ dependencies {
     implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0'
 }
 
+// Release version: the release workflow passes -PmobtimeVersion from the git
+// tag; MOBTIME_VERSION works too. The fallback is only for local/dev builds,
+// which are not published.
+String mobtimeVersion = providers.gradleProperty('mobtimeVersion')
+        .orElse(providers.environmentVariable('MOBTIME_VERSION'))
+        .getOrElse('1.7.9')
+if (mobtimeVersion.startsWith('v')) {
+    mobtimeVersion = mobtimeVersion.substring(1)
+}
+
 def installerTypeProvider = providers.gradleProperty('installerType')
 
 jlink {
@@ -58,7 +69,7 @@ jlink {
     }
     jpackage {
         installerName = "${fileName}"
-        appVersion = '1.7.9'
+        appVersion = mobtimeVersion
         installerOptions = [
             '--description', 'Mob Timer for Mob Programming',
             '--copyright', 'Copyright 2023 GreatWebGuy'
@@ -99,5 +110,12 @@ tasks.named('jpackage') {
         if (!installerTypeProvider.present) {
             throw new GradleException('Specify an installer type with -PinstallerType=pkg, msi, deb, or rpm')
         }
+    }
+}
+
+tasks.named('processResources') {
+    inputs.property('mobtimeVersion', mobtimeVersion)
+    filesMatching('**/application.fxml') {
+        filter ReplaceTokens, tokens: [mobtimeVersion: mobtimeVersion], beginToken: '${', endToken: '}'
     }
 }
