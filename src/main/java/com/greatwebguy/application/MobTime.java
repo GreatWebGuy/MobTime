@@ -5,6 +5,7 @@ import java.io.RandomAccessFile;
 import java.lang.System.Logger;
 import java.lang.System.Logger.Level;
 import java.nio.channels.FileLock;
+import java.util.List;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
@@ -29,6 +30,7 @@ public class MobTime extends Application {
 
     private Stage miniTimer;
     private Stage mainStage;
+    private ControlServer controlServer;
 
     @Override
     public void start(Stage stage) {
@@ -43,6 +45,7 @@ public class MobTime extends Application {
             stage.setMinHeight(320);
             stage.show();
             openMiniTimer();
+            startControlServer();
 
             stage.setOnCloseRequest(new EventHandler<WindowEvent>() {
                 @Override
@@ -55,7 +58,27 @@ public class MobTime extends Application {
         }
     }
 
+    private void startControlServer() {
+        try {
+            controlServer = new ControlServer(
+                    new CommandContext(Settings.instance(), TimeController.current()), ControlServer::onFxThread);
+            controlServer.start();
+        } catch (Exception e) {
+            LOGGER.log(Level.ERROR, "Could not start the control server for the CLI and MCP", e);
+        }
+    }
+
+    @Override
+    public void stop() {
+        if (controlServer != null) {
+            controlServer.stop();
+        }
+    }
+
     public static void main(String[] args) {
+        if (args.length > 0) {
+            System.exit(Cli.run(List.of(args), System.out, System.err));
+        }
         if (lockInstance()) {
             launch(args);
         }

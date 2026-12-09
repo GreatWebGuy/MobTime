@@ -1,0 +1,61 @@
+> MobTime add-person Ann
+exit 0
+Added Ann.
+
+> MobTime add-person Bob
+exit 0
+Added Bob.
+
+> MobTime add-break
+exit 0
+Added a break.
+
+> MobTime add-person Cat
+exit 0
+Added Cat.
+
+> MobTime set-typer Bob
+exit 0
+Typer: Bob
+Talker: Cat
+
+> MobTime start-timer
+exit 0
+Timer: running
+
+> MobTime pause-timer
+exit 0
+Timer: paused
+
+> MobTime status
+exit 0
+Time left: 07:00
+Timer: paused
+Typer: Bob
+Talker: Cat
+Next: Ann
+Turn length: 7 minutes
+Sound: on
+
+> MobTime people
+exit 0
+1. Ann
+2. Bob (typer)
+3. break
+4. Cat
+
+> MobTime remove-person Zed
+exit 1
+No one named Zed is in the rotation.
+
+> MobTime move-person Cat up
+exit 0
+Moved Cat up.
+
+> MobTime people
+exit 0
+1. Ann
+2. Bob (typer)
+3. Cat
+4. break
+
