@@ -8,8 +8,10 @@ import java.util.concurrent.TimeUnit;
 import org.approvaltests.Approvals;
 import org.approvaltests.awt.AwtApprovals;
 import org.approvaltests.core.Options;
+import org.junit.jupiter.api.Assumptions;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.OS;
 
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -27,6 +29,8 @@ public class ScreenshotTest {
 
 	@BeforeAll
 	public static void startJavaFx() throws Exception {
+		// Approved images are macOS renderings; other platforms draw fonts differently.
+		Assumptions.assumeTrue(OS.MAC.isCurrentOs(), "Screenshot tests only run on macOS");
 		// Keep the app from reading the real ~/.mobtime settings.
 		System.setProperty("user.home", Files.createTempDirectory("mobtime-test").toString());
 		try {
