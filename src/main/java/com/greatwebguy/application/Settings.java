@@ -2,9 +2,10 @@ package com.greatwebguy.application;
 
 import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalTime;
 import java.util.stream.Collectors;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -157,16 +158,16 @@ public class Settings {
 
     public void storeUsers() {
         String path = getUserStoragePath();
-        try (PrintWriter out = new PrintWriter(path)) {
+        try (PrintWriter out = new PrintWriter(path, StandardCharsets.UTF_8)) {
             out.println(Settings.instance().users.stream().map(People::getName).collect(Collectors.joining(",")));
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     public void loadUsers() {
         String path = getUserStoragePath();
-        try (BufferedReader brTest = new BufferedReader(new FileReader(path))) {
+        try (BufferedReader brTest = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
             String users = brTest.readLine();
             String[] people = users.split(",");
             for (String person : people) {
@@ -181,16 +182,16 @@ public class Settings {
 
     public void storeTime() {
         String path = getTimeStoragePath();
-        try (PrintWriter out = new PrintWriter(path)) {
+        try (PrintWriter out = new PrintWriter(path, StandardCharsets.UTF_8)) {
             out.println(Settings.instance().getStartTime());
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     public void loadTime() {
         String path = getTimeStoragePath();
-        try (BufferedReader brTime = new BufferedReader(new FileReader(path))) {
+        try (BufferedReader brTime = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
             String time = brTime.readLine();
             if (!time.isBlank()) {
                 Settings.instance().setStartTime(Integer.parseInt(time));
@@ -202,16 +203,16 @@ public class Settings {
 
     public void storeMuteStatus() {
         String path = getMuteStoragePath();
-        try (PrintWriter out = new PrintWriter(path)) {
+        try (PrintWriter out = new PrintWriter(path, StandardCharsets.UTF_8)) {
             out.println(Settings.instance().muted);
-        } catch (FileNotFoundException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
     public void loadMuteStatus() {
         String path = getMuteStoragePath();
-        try (BufferedReader brMute = new BufferedReader(new FileReader(path))) {
+        try (BufferedReader brMute = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
             String mute = brMute.readLine();
             if (!mute.isBlank()) {
                 Settings.instance().muted = Boolean.parseBoolean(mute);
