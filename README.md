@@ -1,7 +1,7 @@
 # MobTime
 Mob timer written in JavaFX
 
-![MobTime Build](https://github.com/GreatWebGuy/MobTime/workflows/MobTime%20Build/badge.svg)
+[![MobTime Build](https://github.com/GreatWebGuy/MobTime/actions/workflows/package-mobtime.yaml/badge.svg?branch=master)](https://github.com/GreatWebGuy/MobTime/actions/workflows/package-mobtime.yaml?query=branch%3Amaster)
 
 For Timing Mob Sessions
 
