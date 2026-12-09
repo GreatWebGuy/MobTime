@@ -174,6 +174,8 @@ public class Settings {
         String path = getUserStoragePath();
         try (BufferedReader brTest = new BufferedReader(new FileReader(path, StandardCharsets.UTF_8))) {
             String users = brTest.readLine();
+            // split(",") drops trailing empty strings; blanks are skipped below anyway, so this is intentional.
+            @SuppressWarnings("StringSplitter")
             String[] people = users.split(",");
             for (String person : people) {
                 if (!person.isBlank()) {
