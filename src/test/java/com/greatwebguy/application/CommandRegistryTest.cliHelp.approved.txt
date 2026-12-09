@@ -1,0 +1,41 @@
+Usage: MobTime <command> [arguments]
+
+Commands:
+  start-mobtime
+      Start MobTime if it is not already running.
+  status
+      Show the time left, timer state, typer, talker, who is next, turn length and whether sound is muted.
+  people
+      List the people and breaks in the rotation, in order, showing whose turn it is.
+  start-timer
+      Start the timer.
+  pause-timer
+      Pause the timer.
+  resume-timer
+      Resume a paused timer.
+  stop-timer
+      Stop the timer and reset it to the full turn length.
+  skip
+      Skip to the next person's turn.
+  add-person <name>
+      Add a person to the rotation.
+      <name>: The person's name
+  remove-person <name>
+      Remove a person or break from the rotation. For a break, use the name break.
+      <name>: The person's name
+  add-break
+      Add a break to the rotation. A break takes a turn like a person, but is never the talker or next.
+  move-person <name> <direction>
+      Move a person or break up or down in the order. For a break, use the name break.
+      <name>: The person's name
+      <direction>: up or down
+  set-typer <name>
+      Choose whose turn it is. The talker follows: the next person after the typer, skipping breaks.
+      <name>: The person's name
+  set-turn-length <minutes>
+      Set the turn length, in minutes (1 to 20).
+      <minutes>: The turn length in minutes
+  mute
+      Mute the sound.
+  unmute
+      Unmute the sound.

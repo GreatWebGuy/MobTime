@@ -1,0 +1,21 @@
+> add-person Ann
+Added Ann.
+
+> remove-person Zed
+ERROR: No one named Zed is in the rotation.
+
+> set-typer Zed
+ERROR: No one named Zed is in the rotation.
+
+> move-person Ann sideways
+ERROR: The direction must be up or down.
+
+> move-person Ann up
+ERROR: There is nowhere to move Ann.
+
+> add-person
+ERROR: Usage: MobTime add-person <name>
+
+> people
+1. Ann (typer)
+

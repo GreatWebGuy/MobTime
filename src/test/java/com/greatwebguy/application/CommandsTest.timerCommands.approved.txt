@@ -1,0 +1,37 @@
+> pause-timer
+ERROR: The timer is not running.
+
+> resume-timer
+ERROR: The timer is not paused.
+
+> start-timer
+Timer: running
+
+> start-timer
+ERROR: The timer is already running.
+
+> pause-timer
+Timer: paused
+
+> status
+Time left: 07:00
+Timer: paused
+Typer: nobody
+Talker: nobody
+Next: nobody
+Turn length: 7 minutes
+Sound: on
+
+> resume-timer
+Timer: running
+
+> stop-timer
+Timer: stopped
+
+> start-timer
+Timer: running
+
+> skip
+Typer: nobody
+Talker: nobody
+

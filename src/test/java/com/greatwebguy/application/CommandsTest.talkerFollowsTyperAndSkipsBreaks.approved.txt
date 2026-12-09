@@ -1,0 +1,32 @@
+> add-person Ann
+Added Ann.
+
+> add-person Bob
+Added Bob.
+
+> add-break
+Added a break.
+
+> add-person Cat
+Added Cat.
+
+> set-typer Bob
+Typer: Bob
+Talker: Cat
+
+> set-typer cat
+Typer: Cat
+Talker: Ann
+
+> skip
+Typer: Ann
+Talker: Bob
+
+> skip
+Typer: Bob
+Talker: Cat
+
+> set-typer break
+Typer: break
+Talker: Cat
+

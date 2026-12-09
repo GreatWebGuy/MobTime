@@ -1,0 +1,16 @@
+{"name":"start-mobtime","description":"Start MobTime if it is not already running.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"status","description":"Show the time left, timer state, typer, talker, who is next, turn length and whether sound is muted.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"people","description":"List the people and breaks in the rotation, in order, showing whose turn it is.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"start-timer","description":"Start the timer.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"pause-timer","description":"Pause the timer.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"resume-timer","description":"Resume a paused timer.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"stop-timer","description":"Stop the timer and reset it to the full turn length.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"skip","description":"Skip to the next person's turn.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"add-person","description":"Add a person to the rotation.","inputSchema":{"type":"object","properties":{"name":{"type":"string","description":"The person's name"}},"required":["name"]}}
+{"name":"remove-person","description":"Remove a person or break from the rotation. For a break, use the name break.","inputSchema":{"type":"object","properties":{"name":{"type":"string","description":"The person's name"}},"required":["name"]}}
+{"name":"add-break","description":"Add a break to the rotation. A break takes a turn like a person, but is never the talker or next.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"move-person","description":"Move a person or break up or down in the order. For a break, use the name break.","inputSchema":{"type":"object","properties":{"name":{"type":"string","description":"The person's name"},"direction":{"type":"string","description":"up or down"}},"required":["name","direction"]}}
+{"name":"set-typer","description":"Choose whose turn it is. The talker follows: the next person after the typer, skipping breaks.","inputSchema":{"type":"object","properties":{"name":{"type":"string","description":"The person's name"}},"required":["name"]}}
+{"name":"set-turn-length","description":"Set the turn length, in minutes (1 to 20).","inputSchema":{"type":"object","properties":{"minutes":{"type":"string","description":"The turn length in minutes"}},"required":["minutes"]}}
+{"name":"mute","description":"Mute the sound.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"unmute","description":"Unmute the sound.","inputSchema":{"type":"object","properties":{},"required":[]}}

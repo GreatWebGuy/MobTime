@@ -1,0 +1,44 @@
+> add-person Ann
+Added Ann.
+
+> add-person Bob
+Added Bob.
+
+> add-person Cat
+Added Cat.
+
+> move-person Cat up
+Moved Cat up.
+
+> people
+1. Ann (typer)
+2. Cat
+3. Bob
+
+> move-person Cat down
+Moved Cat down.
+
+> move-person Ann up
+Moved Ann up.
+
+> people
+1. Bob (typer)
+2. Cat
+3. Ann
+
+> remove-person Bob
+Removed Bob.
+
+> people
+1. Cat
+2. Ann (typer)
+
+> remove-person Ann
+Removed Ann.
+
+> remove-person Cat
+Removed Cat.
+
+> people
+Nobody is in the rotation.
+
