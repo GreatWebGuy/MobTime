@@ -6,6 +6,7 @@
 6. [x] improve .github/workflows/build-and-test.yaml - matrix / badges / build_and_test
 7. [x] clean old branches
 8. [x] tidy code
-9. [ ] mcp for mobtime as well as cli
-10. [ ] self-updating with velo
-11. [ ] 
+9. [x] cli for mobtime
+10. [ ] only one instance of the gui running at a time. a second launch exits.
+11. [ ] mcp for mobtime (later; see InternalDocuments/microfeatures/mcp-and-cli.md)
+12. [ ] self-updating with velo

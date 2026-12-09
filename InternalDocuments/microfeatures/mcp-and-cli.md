@@ -51,7 +51,7 @@ Both offer the same capabilities, with the same names and the same results.
 ## Implementation
 
 Status: the command registry, the control server and the CLI are built.
-The MCP server is not built yet, because the official MCP Java SDK does not work with the jlink image (see "MCP server" below).
+The MCP server is deferred until later. The official MCP Java SDK does not work with the jlink image (see "MCP server" below).
 
 ### Architecture
 
@@ -103,7 +103,7 @@ Names are matched ignoring case, and a break is named `break`.
 
 ### MCP server
 
-Not built yet.
+Deferred until later.
 The plan was `MobTime mcp`, an MCP server over stdio with one tool per registry command, each calling `ControlClient.execute` just like the CLI.
 It would be registered with a client like this:
 
