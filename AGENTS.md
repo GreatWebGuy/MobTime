@@ -30,6 +30,9 @@ This formatting applies every time you present a decision, even a quick one — 
 ## Branching
 All work happens directly on `master`. Don't create feature branches or PRs unless asked.
 
+## Commits
+Commit after each completed change, without waiting to be asked. Run `./build_and_test.sh` first.
+
 ## Markdown
 Numbered lists in markdown files prefix every item with `1.`, not an incrementing sequence.
 
