@@ -28,14 +28,19 @@ jobs:
         id: version
         env:
           INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
         run: |
-          if [ -n "$INPUT_VERSION" ]; then
-            echo "version_semver=${INPUT_VERSION#v}" >> "$GITHUB_OUTPUT"
-          else
-            echo "version_semver=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          RAW="${INPUT_VERSION:-$REF_NAME}"
+          VERSION="${RAW#v}"
+          if ! [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
+            echo "::error::Version '$RAW' is not a semantic version (e.g. 1.8.0 or v1.8.0)"
+            exit 1
           fi
+          echo "version_semver=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Render release notes
-        run: sed "s/{{VERSION}}/${{ steps.version.outputs.version_semver }}/g" release.md > release-notes.md
+        env:
+          VERSION: ${{ steps.version.outputs.version_semver }}
+        run: sed "s/{{VERSION}}/$VERSION/g" release.md > release-notes.md
       - name: Create release
         id: create_release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
@@ -45,6 +50,7 @@ jobs:
           tag_name: v${{ steps.version.outputs.version_semver }}
           name: MobTime v${{ steps.version.outputs.version_semver }}
           body_path: release-notes.md
+          draft: true
   build_linux:
     permissions:
       contents: write
@@ -59,12 +65,12 @@ jobs:
           java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
-      - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=deb -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Linux
-          path: ./build/jpackage/mobtime*.deb
+      - name: Test
+        run: ./gradlew build --console=plain
+      - name: Build installer
+        env:
+          VERSION: ${{ needs.create_release.outputs.version_semver }}
+        run: ./gradlew jpackage -PinstallerType=deb -PmobtimeVersion="$VERSION"
       - name: Upload
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
@@ -72,6 +78,7 @@ jobs:
         with:
           tag_name: v${{ needs.create_release.outputs.version_semver }}
           name: MobTime v${{ needs.create_release.outputs.version_semver }}
+          draft: true
           files: |
             build/jpackage/mobtime-linux_${{ needs.create_release.outputs.version_semver }}_amd64.deb
   build_windows:
@@ -94,13 +101,14 @@ jobs:
       - name: Install Wix
         shell: powershell
         run: ./wix311.exe /install /quiet /norestart
-      - name: Build with Gradle
+      - name: Test
         shell: powershell
-        run: ./gradlew.bat jpackage -PinstallerType=msi -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Windows
-          path: build/jpackage/mobtime*.msi
+        run: ./gradlew.bat build --console=plain
+      - name: Build installer
+        shell: powershell
+        env:
+          VERSION: ${{ needs.create_release.outputs.version_semver }}
+        run: ./gradlew.bat jpackage -PinstallerType=msi -PmobtimeVersion=$env:VERSION
       - name: Upload
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
@@ -108,6 +116,7 @@ jobs:
         with:
           tag_name: v${{ needs.create_release.outputs.version_semver }}
           name: MobTime v${{ needs.create_release.outputs.version_semver }}
+          draft: true
           files: |
             build/jpackage/mobtime-windows-x86-64-${{ needs.create_release.outputs.version_semver }}.msi
   build_mac_amd64:
@@ -124,12 +133,12 @@ jobs:
           java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
-      - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Mac-amd64
-          path: build/jpackage/mobtime*.pkg
+      - name: Test
+        run: ./gradlew build --console=plain
+      - name: Build installer
+        env:
+          VERSION: ${{ needs.create_release.outputs.version_semver }}
+        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion="$VERSION"
       - name: Upload
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
@@ -137,6 +146,7 @@ jobs:
         with:
           tag_name: v${{ needs.create_release.outputs.version_semver }}
           name: MobTime v${{ needs.create_release.outputs.version_semver }}
+          draft: true
           files: |
             build/jpackage/mobtime-macos-x86-64-${{ needs.create_release.outputs.version_semver }}.pkg
   build_mac_arm64:
@@ -153,12 +163,12 @@ jobs:
           java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
-      - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Mac-arm64
-          path: build/jpackage/mobtime*.pkg
+      - name: Test
+        run: ./gradlew build --console=plain
+      - name: Build installer
+        env:
+          VERSION: ${{ needs.create_release.outputs.version_semver }}
+        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion="$VERSION"
       - name: Upload
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
@@ -166,5 +176,21 @@ jobs:
         with:
           tag_name: v${{ needs.create_release.outputs.version_semver }}
           name: MobTime v${{ needs.create_release.outputs.version_semver }}
+          draft: true
           files: |
             build/jpackage/mobtime-macos-aarch64-${{ needs.create_release.outputs.version_semver }}.pkg
+  publish_release:
+    permissions:
+      contents: write
+    name: Publish release
+    needs: [create_release, build_linux, build_windows, build_mac_amd64, build_mac_arm64]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish release
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: v${{ needs.create_release.outputs.version_semver }}
+          name: MobTime v${{ needs.create_release.outputs.version_semver }}
+          draft: false
