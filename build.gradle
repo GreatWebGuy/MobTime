@@ -48,6 +48,14 @@ dependencies {
     implementation "org.openjfx:javafx-media:21.0.13.1:${platform}"
     implementation 'org.kordamp.ikonli:ikonli-javafx:12.4.0'
     implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0'
+
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.13.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.13.4'
+    testImplementation 'com.approvaltests:approvaltests:24.22.0'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
 }
 
 // Release version: the release workflow passes -PmobtimeVersion from the git

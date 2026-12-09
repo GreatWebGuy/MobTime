@@ -1,0 +1,6 @@
+users: Ann, Bob, break, Cat
+
+[Typer: Ann] [Talker: Bob] [Next: Cat] (mini: Ann)
+[Typer: Bob] [Talker: Cat] [Next: Ann] (mini: Bob)
+[Break] [Talker: Cat] [Next: Ann] (mini: Break)
+[Typer: Cat] [Talker: Ann] [Next: Bob] (mini: Cat)

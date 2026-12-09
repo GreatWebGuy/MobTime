@@ -20,3 +20,4 @@ Thumbs.db
 build
 
 actions-runner
+*.received.*

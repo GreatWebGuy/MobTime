@@ -1,0 +1,4 @@
+users: Ann, Bob
+
+[Typer: Ann] [Talker: Bob] [Next: Ann] (mini: Ann)
+[Typer: Bob] [Talker: Ann] [Next: Bob] (mini: Bob)
