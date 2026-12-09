@@ -2,7 +2,7 @@
 2. [x] mise
 3. [x] screen shot via approvaltests for mini window and 3 states of big window (red,green, yellow)
 4. [x] updated dependencies
-5. [ ] check the release process
+5. [x] check the release process
 6. [ ] mcp
 7. [ ] self-updating with velo
 8. [ ] improve .github/workflows/package-mobtime.yaml - matrix / badges / build_and_test
