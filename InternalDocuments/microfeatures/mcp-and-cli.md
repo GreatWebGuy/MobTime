@@ -2,7 +2,8 @@
 
 Control a running MobTime from outside the window, both from an AI agent (MCP) and from a terminal (CLI).
 
-They only control a running MobTime. When it isn't running, they say so and change nothing, so the running app is the one source of truth.
+They only control a running MobTime, so the running app is the one source of truth.
+The one exception is starting MobTime itself. When MobTime isn't running, every other capability says so and changes nothing.
 
 ## Principle: parity
 
@@ -10,6 +11,10 @@ Anything you can do through the MCP, you can do through the CLI, and the other w
 Both offer the same capabilities, with the same names and the same results.
 
 ## Capabilities
+
+### App
+
+1. Start MobTime if it isn't already running.
 
 ### Status
 
