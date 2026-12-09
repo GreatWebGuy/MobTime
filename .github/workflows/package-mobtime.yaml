@@ -23,6 +23,8 @@ jobs:
           java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
+      - name: Test
+        run: ./gradlew build --console=plain
       - name: Build with Gradle
         run: ./gradlew jpackage -PinstallerType=deb
       - name: Verify dependency graph generation
@@ -52,6 +54,9 @@ jobs:
       - name: Install Wix
         shell: powershell
         run: ./wix311.exe /install /quiet /norestart
+      - name: Test
+        shell: powershell
+        run: ./gradlew.bat build --console=plain
       - name: Build with Gradle
         shell: powershell
         run: ./gradlew.bat jpackage -PinstallerType=msi
@@ -70,6 +75,8 @@ jobs:
           java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
+      - name: Test
+        run: ./gradlew build --console=plain
       - name: Build with Gradle
         run: ./gradlew jpackage -PinstallerType=pkg
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -87,9 +94,11 @@ jobs:
           java-version-file: .java-version
           java-package: jdk
           cache: 'gradle'
+      - name: Test
+        run: ./gradlew build --console=plain
       - name: Build with Gradle
         run: ./gradlew jpackage -PinstallerType=pkg
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-arm64
-          path: build/jpackage/mobtime*.pkg      
+          path: build/jpackage/mobtime-*.pkg      
