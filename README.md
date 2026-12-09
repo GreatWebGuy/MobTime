@@ -58,14 +58,14 @@ the package opens.
 
 Dependabot checks weekly. It groups Gradle dependencies and build tools into one version-update PR,
 and GitHub Actions into another. Security updates are grouped separately for each
-ecosystem. JavaFX stays on the Java 21 compatible release line. Review the combined
+ecosystem. JavaFX stays on the Java 25 compatible release line. Review the combined
 changes and wait for all platform builds to pass before merging.
 Branch builds verify dependency graph generation; builds on master submit that
 graph to GitHub so Dependabot can alert on vulnerable Gradle dependencies.
 
 ### Local
 #### Requirements
-- OpenJDK 21 (latest security patch; CI downloads the latest Temurin 21)
+- OpenJDK 25 (CI uses the Temurin version pinned in `.java-version`)
 
 #### Windows
 - enable .net framework 3.5.1 on Windows 10

@@ -13,7 +13,7 @@ updates:
         patterns:
           - "*"
     ignore:
-      # Keep JavaFX compatible with the application's Java 21 runtime.
+      # Keep JavaFX compatible with the application's Java 25 runtime.
       - dependency-name: "org.openjfx:*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
