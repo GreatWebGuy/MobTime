@@ -113,4 +113,8 @@ claude mcp add mobtime -- /Applications/MobTime.app/Contents/MacOS/MobTime mcp
 
 The official SDK (`io.modelcontextprotocol.sdk:mcp:2.2.0`) compiles and works with JPMS and `./gradlew run`.
 But `./gradlew jpackage` fails, because the SDK brings automatic modules (`mcp-core`, `mcp-json-jackson3`, `reactor-core`) and the jlink plugin cannot merge `reactor-core` (it references `io.micrometer.context` and `reactor.blockhound`).
-The options are listed in the pull request notes for this change.
+The options are:
+
+1. Write a small stdio JSON-RPC layer by hand (initialize, tools/list, tools/call), with no dependencies. It is about 150 lines and generated from the same registry.
+1. Keep the SDK and configure the jlink plugin's merged module (extra dependencies and `uses` clauses) so `reactor-core` merges. This works around the plugin rather than with it.
+1. Ship the MCP server as a separate small jar that is not part of the jlink image.
