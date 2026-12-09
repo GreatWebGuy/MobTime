@@ -67,34 +67,7 @@ public class MobTime extends Application {
 			miniTimer.initStyle(StageStyle.TRANSPARENT);
 			miniTimer.setX(screenBounds.getMinX() + screenBounds.getWidth() - width);
 			miniTimer.setY(screenBounds.getMinY() + screenBounds.getHeight() + 2 - height);
-			Label turn = new Label();
-			turn.setPrefWidth(width);
-			turn.setPrefHeight(height - 25);
-			turn.setTextAlignment(TextAlignment.CENTER);
-			turn.setAlignment(Pos.CENTER);
-			turn.setStyle("-fx-background-color: #000000; -fx-text-fill: white; -fx-font-size: 10px;");
-			turn.textProperty().bind(Settings.instance().userName);
-			Label timer = new Label();
-			timer.setPrefWidth(width);
-			timer.setPrefHeight(height - 10);
-			timer.textProperty().bind(TimeController.timeMinutes);
-			timer.setTextAlignment(TextAlignment.CENTER);
-			timer.setAlignment(Pos.CENTER);
-			timer.setTextFill(Paint.valueOf("white"));
-			timer.styleProperty().bind(TimeController.paneColor);
-			Label nextTurn = new Label();
-			nextTurn.setPrefWidth(width);
-			nextTurn.setPrefHeight(5);
-			nextTurn.setTextAlignment(TextAlignment.CENTER);
-			nextTurn.setAlignment(Pos.CENTER);
-			nextTurn.setStyle("-fx-background-color: #000000; -fx-text-fill: white; -fx-font-size: 9px;");
-			nextTurn.textProperty().bind(Settings.instance().talkerMessage);
-			VBox box = new VBox();
-			box.setAlignment(Pos.CENTER);
-			box.getChildren().add(turn);
-			box.getChildren().add(timer);
-			box.getChildren().add(nextTurn);
-			box.setCenterShape(true);
+			Parent box = createMiniTimerContent(width, height);
 			final Scene scene = new Scene(box, width, height);
 			scene.setFill(Color.TRANSPARENT);
 			miniTimer.setScene(scene);
@@ -108,6 +81,38 @@ public class MobTime extends Application {
 				}
 			});
 		}
+	}
+
+	static VBox createMiniTimerContent(int width, int height) {
+		Label turn = new Label();
+		turn.setPrefWidth(width);
+		turn.setPrefHeight(height - 25);
+		turn.setTextAlignment(TextAlignment.CENTER);
+		turn.setAlignment(Pos.CENTER);
+		turn.setStyle("-fx-background-color: #000000; -fx-text-fill: white; -fx-font-size: 10px;");
+		turn.textProperty().bind(Settings.instance().userName);
+		Label timer = new Label();
+		timer.setPrefWidth(width);
+		timer.setPrefHeight(height - 10);
+		timer.textProperty().bind(TimeController.timeMinutes);
+		timer.setTextAlignment(TextAlignment.CENTER);
+		timer.setAlignment(Pos.CENTER);
+		timer.setTextFill(Paint.valueOf("white"));
+		timer.styleProperty().bind(TimeController.paneColor);
+		Label nextTurn = new Label();
+		nextTurn.setPrefWidth(width);
+		nextTurn.setPrefHeight(5);
+		nextTurn.setTextAlignment(TextAlignment.CENTER);
+		nextTurn.setAlignment(Pos.CENTER);
+		nextTurn.setStyle("-fx-background-color: #000000; -fx-text-fill: white; -fx-font-size: 9px;");
+		nextTurn.textProperty().bind(Settings.instance().talkerMessage);
+		VBox box = new VBox();
+		box.setAlignment(Pos.CENTER);
+		box.getChildren().add(turn);
+		box.getChildren().add(timer);
+		box.getChildren().add(nextTurn);
+		box.setCenterShape(true);
+		return box;
 	}
 
 	public void showMainWindow() {
