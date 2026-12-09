@@ -41,11 +41,11 @@ java {
 }
 
 dependencies {
-    implementation "org.openjfx:javafx-base:21.0.13.1:${platform}"
-    implementation "org.openjfx:javafx-controls:21.0.13.1:${platform}"
-    implementation "org.openjfx:javafx-graphics:21.0.13.1:${platform}"
-    implementation "org.openjfx:javafx-fxml:21.0.13.1:${platform}"
-    implementation "org.openjfx:javafx-media:21.0.13.1:${platform}"
+    implementation "org.openjfx:javafx-base:25.0.5.1:${platform}"
+    implementation "org.openjfx:javafx-controls:25.0.5.1:${platform}"
+    implementation "org.openjfx:javafx-graphics:25.0.5.1:${platform}"
+    implementation "org.openjfx:javafx-fxml:25.0.5.1:${platform}"
+    implementation "org.openjfx:javafx-media:25.0.5.1:${platform}"
     implementation 'org.kordamp.ikonli:ikonli-javafx:12.4.0'
     implementation 'org.kordamp.ikonli:ikonli-fontawesome5-pack:12.4.0'
 
