@@ -129,6 +129,7 @@ public class MobTime extends Application {
             final FileLock fileLock = randomAccessFile.getChannel().tryLock();
             if (fileLock != null) {
                 Runtime.getRuntime().addShutdownHook(new Thread() {
+                    @Override
                     public void run() {
                         try {
                             fileLock.release();

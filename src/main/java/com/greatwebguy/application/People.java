@@ -11,6 +11,7 @@ public class People {
         return name;
     }
 
+    @Override
     public String toString() {
         return getName();
     }

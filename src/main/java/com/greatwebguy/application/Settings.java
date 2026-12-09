@@ -100,7 +100,7 @@ public class Settings {
         if (users.isEmpty()) {
             return null;
         }
-        return users.get((index) % users.size());
+        return users.get(index % users.size());
     }
 
     private void displayNextUserMessage() {
