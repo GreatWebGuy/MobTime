@@ -21,7 +21,8 @@ import org.junit.jupiter.api.condition.EnabledOnOs;
 import org.junit.jupiter.api.condition.OS;
 
 // Approved images are macOS renderings; other platforms draw fonts differently.
-@EnabledOnOs(OS.MAC)
+// The Intel macOS CI runner crashes the test JVM when JavaFX starts, so only Apple Silicon runs these.
+@EnabledOnOs(value = OS.MAC, architectures = "aarch64")
 public class ScreenshotTest {
     private static final String GREEN = "-fx-background-color:#71B284";
     private static final String YELLOW = "-fx-background-color:#FFBF00";
