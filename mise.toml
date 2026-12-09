@@ -9,6 +9,11 @@ description = "Build and run MobTime"
 run = "./gradlew run"
 run_windows = '.\gradlew.bat run'
 
+[tasks.jpackage]
+description = "Build a native installer (pass -PinstallerType=pkg|msi|deb after --)"
+run = "./gradlew jpackage"
+run_windows = '.\gradlew.bat jpackage'
+
 [tasks.test]
 description = "Compile and run all tests"
 run = "./gradlew build --console=plain"
