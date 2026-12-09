@@ -88,7 +88,7 @@ public class MobTime extends Application {
 			nextTurn.setTextAlignment(TextAlignment.CENTER);
 			nextTurn.setAlignment(Pos.CENTER);
 			nextTurn.setStyle("-fx-background-color: #000000; -fx-text-fill: white; -fx-font-size: 9px;");
-			nextTurn.textProperty().bind(Settings.instance().nextUserMessage);
+			nextTurn.textProperty().bind(Settings.instance().talkerMessage);
 			VBox box = new VBox();
 			box.setAlignment(Pos.CENTER);
 			box.getChildren().add(turn);

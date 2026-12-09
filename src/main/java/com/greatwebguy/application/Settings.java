@@ -23,10 +23,9 @@ public class Settings {
 	private boolean muted = false;
 	protected ObservableList<People> users = FXCollections.observableArrayList();
 	protected StringProperty userMessage = new SimpleStringProperty("");
-	protected StringProperty nextUserMessage = new SimpleStringProperty("");
 	protected StringProperty talkerMessage = new SimpleStringProperty("");
 	protected StringProperty upNextMessage = new SimpleStringProperty("");
-	protected StringProperty userName= new SimpleStringProperty("MobTime");
+	protected StringProperty userName = new SimpleStringProperty("MobTime");
 
 	private Settings() {
 		//
@@ -108,16 +107,10 @@ public class Settings {
 	private void displayNextUserMessage() {
 		People user = getUser(getCurrentUser() + 1);
 		if (user == null) {
-			nextUserMessage.set("");
 			talkerMessage.set("");
 			upNextMessage.set("");
 			return;
 		}
-		if (isBreak(user)) {
-			user = getUser(getCurrentUser() + 2);
-		}
-		nextUserMessage.set(">> " + user.getName());
-
 		// Talker is the person after the typer; "Next" is the one after the talker.
 		// Breaks are not people, so they are skipped.
 		int index = getCurrentUser() + 1;
