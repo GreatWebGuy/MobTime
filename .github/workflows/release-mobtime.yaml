@@ -2,31 +2,18 @@ name: MobTime Release
 
 on:
   push:
-    branches:
-      - master
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, without the v prefix (e.g. 1.8.0)'
+        required: true
+        type: string
 permissions:
   contents: read
 
 jobs:
-  dependency_submission:
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version: '21'
-          check-latest: true
-          cache: 'gradle'
-      - name: Submit dependency graph for vulnerability alerts
-        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-        with:
-          cache-provider: external
-          dependency-graph: generate-and-submit
-          validate-wrappers: true
   create_release:
     permissions:
       contents: write
@@ -39,7 +26,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Version
         id: version
-        run: echo "version_semver=1.7.9" >> "$GITHUB_OUTPUT"
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ -n "$INPUT_VERSION" ]; then
+            echo "version_semver=${INPUT_VERSION#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version_semver=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Render release notes
+        run: sed "s/{{VERSION}}/${{ steps.version.outputs.version_semver }}/g" release.md > release-notes.md
       - name: Create release
         id: create_release
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
@@ -48,7 +44,7 @@ jobs:
         with:
           tag_name: v${{ steps.version.outputs.version_semver }}
           name: MobTime v${{ steps.version.outputs.version_semver }}
-          body_path: release.md
+          body_path: release-notes.md
   build_linux:
     permissions:
       contents: write
@@ -65,7 +61,7 @@ jobs:
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=deb
+        run: ./gradlew jpackage -PinstallerType=deb -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Linux
@@ -102,7 +98,7 @@ jobs:
         run: ./wix311.exe /install /quiet /norestart
       - name: Build with Gradle
         shell: powershell
-        run: ./gradlew.bat jpackage -PinstallerType=msi
+        run: ./gradlew.bat jpackage -PinstallerType=msi -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Windows
@@ -132,7 +128,7 @@ jobs:
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg
+        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-amd64
@@ -162,7 +158,7 @@ jobs:
           java-package: jdk
           cache: 'gradle'
       - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg
+        run: ./gradlew jpackage -PinstallerType=pkg -PmobtimeVersion=${{ needs.create_release.outputs.version_semver }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: MobTime-Mac-arm64
