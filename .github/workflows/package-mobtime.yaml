@@ -11,94 +11,71 @@ on:
 permissions:
   contents: read
 
+env:
+  # mise refuses to read mise.toml in CI until the config is trusted.
+  MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+
 jobs:
-  build_linux:
-    runs-on: ubuntu-latest
+  build:
+    name: Build ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-latest
+            installer: deb
+            artifact: MobTime-Linux
+            path: ./build/jpackage/mobtime*.deb
+          - name: Windows
+            os: windows-latest
+            installer: msi
+            artifact: MobTime-Windows
+            path: build/jpackage/mobtime*.msi
+          - name: Mac Intel
+            os: macos-15-intel
+            installer: pkg
+            artifact: MobTime-Mac-x86
+            path: build/jpackage/mobtime-*.pkg
+          - name: Mac Apple Silicon
+            os: macos-latest
+            installer: pkg
+            artifact: MobTime-Mac-arm64
+            path: build/jpackage/mobtime-*.pkg
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version-file: .java-version
-          java-package: jdk
-          cache: 'gradle'
-      - name: Test
-        run: ./gradlew build --console=plain
-      - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=deb
-      - name: Verify dependency graph generation
-        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-        with:
-          cache-provider: external
-          dependency-graph: generate-and-upload
-          validate-wrappers: true
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Linux
-          path: ./build/jpackage/mobtime*.deb
-  build_windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version-file: .java-version
-          java-package: jdk
-          cache: 'gradle'
+      - name: Set up tools with mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Set up Gradle caching
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
       - name: Download Wix
+        if: runner.os == 'Windows'
         shell: powershell
         run: Invoke-WebRequest -Uri https://github.com/wixtoolset/wix3/releases/download/wix3112rtm/wix311.exe -OutFile wix311.exe
       - name: Install Wix
+        if: runner.os == 'Windows'
         shell: powershell
         run: ./wix311.exe /install /quiet /norestart
       - name: Test
-        shell: powershell
-        run: ./gradlew.bat build --console=plain
-      - name: Build with Gradle
-        shell: powershell
-        run: ./gradlew.bat jpackage -PinstallerType=msi
+        run: ./build_and_test.sh
+      - name: Build installer
+        run: mise run jpackage -- -PinstallerType=${{ matrix.installer }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: MobTime-Windows
-          path: build/jpackage/mobtime*.msi
-  build_mac_amd64:
-    runs-on: macos-15-intel
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.path }}
+  dependency_graph:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - name: Set up tools with mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - name: Verify dependency graph generation
+        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
-          distribution: 'temurin'
-          java-version-file: .java-version
-          java-package: jdk
-          cache: 'gradle'
-      - name: Test
-        run: ./gradlew build --console=plain
-      - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Mac-x86
-          path: build/jpackage/mobtime-*.pkg
-  build_mac_arm64:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Set up JDK
-        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: 'temurin'
-          java-version-file: .java-version
-          java-package: jdk
-          cache: 'gradle'
-      - name: Test
-        run: ./gradlew build --console=plain
-      - name: Build with Gradle
-        run: ./gradlew jpackage -PinstallerType=pkg
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: MobTime-Mac-arm64
-          path: build/jpackage/mobtime-*.pkg      
+          dependency-graph: generate-and-upload
+          validate-wrappers: true
