@@ -1,4 +1,5 @@
 {"name":"start-mobtime","description":"Start MobTime if it is not already running.","inputSchema":{"type":"object","properties":{},"required":[]}}
+{"name":"quit-mobtime","description":"Quit the running MobTime, closing it cleanly.","inputSchema":{"type":"object","properties":{},"required":[]}}
 {"name":"status","description":"Show the time left, timer state, typer, talker, who is next, turn length and whether sound is muted.","inputSchema":{"type":"object","properties":{},"required":[]}}
 {"name":"people","description":"List the people and breaks in the rotation, in order, showing whose turn it is.","inputSchema":{"type":"object","properties":{},"required":[]}}
 {"name":"start-timer","description":"Start the timer.","inputSchema":{"type":"object","properties":{},"required":[]}}

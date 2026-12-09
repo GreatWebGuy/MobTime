@@ -15,6 +15,7 @@ Both offer the same capabilities, with the same names and the same results.
 ### App
 
 1. Start MobTime if it isn't already running.
+1. Quit the running MobTime, closing it cleanly and removing its port file.
 
 ### Status
 

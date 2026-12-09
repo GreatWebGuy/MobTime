@@ -105,6 +105,11 @@ public class CommandsTest {
     }
 
     @Test
+    public void quitAsksTheAppToQuit() {
+        Approvals.verify(app.run("quit-mobtime") + " " + app.quits, new Options().inline("MobTime is quitting. 1"));
+    }
+
+    @Test
     public void changesToThePeopleAreSaved() throws Exception {
         app.run("add-person Ann");
         app.run("add-break");

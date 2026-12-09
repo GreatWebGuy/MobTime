@@ -7,6 +7,7 @@ import java.lang.System.Logger.Level;
 import java.nio.channels.FileLock;
 import java.util.List;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -61,11 +62,26 @@ public class MobTime extends Application {
     private void startControlServer() {
         try {
             controlServer = new ControlServer(
-                    new CommandContext(Settings.instance(), TimeController.current()), ControlServer::onFxThread);
+                    new CommandContext(Settings.instance(), TimeController.current(), MobTime::quitSoon),
+                    ControlServer::onFxThread);
             controlServer.start();
         } catch (Exception e) {
             LOGGER.log(Level.ERROR, "Could not start the control server for the CLI and MCP", e);
         }
+    }
+
+    // Leaves a moment for the reply to reach the client before the control server shuts down.
+    private static void quitSoon() {
+        Thread quitter = new Thread(() -> {
+            try {
+                Thread.sleep(300);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+            Platform.exit();
+        });
+        quitter.setDaemon(true);
+        quitter.start();
     }
 
     @Override

@@ -12,8 +12,9 @@ import java.util.List;
  * folder so nothing touches the person's real settings files.
  */
 final class TestApp implements AutoCloseable {
+    int quits;
     final FakeTimer timer = new FakeTimer();
-    final CommandContext context = new CommandContext(Settings.instance(), timer);
+    final CommandContext context = new CommandContext(Settings.instance(), timer, () -> quits++);
     final Path home;
     private final String originalHome = System.getProperty("user.home");
 

@@ -18,6 +18,10 @@ public final class Commands {
                     START_MOBTIME,
                     "Start MobTime if it is not already running.",
                     (context, arguments) -> "MobTime is already running."),
+            command("quit-mobtime", "Quit the running MobTime, closing it cleanly.", (context, arguments) -> {
+                context.quit().run();
+                return "MobTime is quitting.";
+            }),
             command(
                     "status",
                     "Show the time left, timer state, typer, talker, who is next, turn length and whether sound is muted.",

@@ -3,6 +3,8 @@ Usage: MobTime <command> [arguments]
 Commands:
   start-mobtime
       Start MobTime if it is not already running.
+  quit-mobtime
+      Quit the running MobTime, closing it cleanly.
   status
       Show the time left, timer state, typer, talker, who is next, turn length and whether sound is muted.
   people
