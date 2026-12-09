@@ -1,0 +1,38 @@
+name: jDeploy Prerelease
+
+# Pushing the try-jdeploy branch publishes a prerelease tagged try-jdeploy
+# (version 0.0.0-try-jdeploy) to try the jDeploy installers and self-updating.
+# Copies installed from it update themselves on each later push to the branch.
+on:
+  push:
+    branches:
+      - try-jdeploy
+permissions:
+  contents: read
+
+# Shares the release workflow's group: both update the `jdeploy` tag.
+concurrency:
+  group: jdeploy-release
+  cancel-in-progress: false
+
+jobs:
+  prerelease:
+    permissions:
+      contents: write
+    name: Prerelease
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version-file: .java-version
+          java-package: jdk
+          cache: 'gradle'
+      - name: Build and test
+        run: ./gradlew build --console=plain
+      - name: Build and upload installers
+        uses: shannah/jdeploy@4b0bc7f1db36f1fb1a6ad7c2411a31fe31b96a5b # v6.11.4
+        with:
+          github_token: ${{ github.token }}
