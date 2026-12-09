@@ -4,7 +4,7 @@
 4. [x] updated dependencies
 5. [x] check the release process
 6. [x] improve .github/workflows/build-and-test.yaml - matrix / badges / build_and_test
-7. [ ] clean old branches
+7. [x] clean old branches
 8. [ ] tidy code
 9. [ ] mcp for mobtime as well as cli
 10. [ ] self-updating with velo
