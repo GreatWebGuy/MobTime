@@ -1,0 +1,24 @@
+> set-turn-length 10
+Turn length: 10 minutes
+
+> mute
+Sound: muted
+
+> status
+Time left: 10:00
+Timer: stopped
+Typer: nobody
+Talker: nobody
+Next: nobody
+Turn length: 10 minutes
+Sound: muted
+
+> unmute
+Sound: on
+
+> set-turn-length 21
+ERROR: The turn length must be a whole number of minutes from 1 to 20.
+
+> set-turn-length soon
+ERROR: The turn length must be a whole number of minutes from 1 to 20.
+

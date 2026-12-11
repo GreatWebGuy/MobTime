@@ -10,10 +10,11 @@ MobTime is a desktop mob-programming timer written in JavaFX. It rotates through
 
 ## Common commands
 - Run locally: `./gradlew run`
-- Build an installer: `./gradlew jpackage -PinstallerType=pkg` (macOS), `msi` (Windows), `deb` (Linux)
+- Build, test and format the code: `./build_and_test.sh` (locally it runs Spotless apply first; on CI it only checks)
+- Build an installer: `mise run jpackage -- -PinstallerType=pkg` (macOS), `msi` (Windows), `deb` (Linux)
 
 ## CI and releases
-- Pull requests into `master` run the MobTime Build workflow (`.github/workflows/package-mobtime.yaml`) on Windows, macOS, and Linux.
+- Pull requests into `master` run the BuildAndTest workflow (`.github/workflows/build-and-test.yaml`) on Windows, macOS, and Linux.
 - Releases come only from pushed `v*` tags (`release-mobtime.yaml`). Merging to `master` never publishes.
 - The tag sets the version. Don't hand-edit version numbers; update `release.md` notes before tagging.
 - Dependabot groups updates weekly. JavaFX stays on the Java 25 compatible line.

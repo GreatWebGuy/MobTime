@@ -1,7 +1,7 @@
 # MobTime
 Mob timer written in JavaFX
 
-![MobTime Build](https://github.com/GreatWebGuy/MobTime/workflows/MobTime%20Build/badge.svg)
+[![BuildAndTest](https://github.com/GreatWebGuy/MobTime/actions/workflows/build-and-test.yaml/badge.svg?branch=master)](https://github.com/GreatWebGuy/MobTime/actions/workflows/build-and-test.yaml?query=branch%3Amaster)
 
 For Timing Mob Sessions
 
@@ -45,6 +45,15 @@ the package opens.
 
 [http://greatwebguy.github.io/MobTime/](http://greatwebguy.github.io/MobTime/)
 
+## Control from a terminal
+MobTime can be controlled from a terminal while it is running.
+Run the installed `MobTime` program with a command, for example `MobTime add-person Ann`, `MobTime start-timer` or `MobTime status`.
+`MobTime help` lists every command, and `MobTime start-mobtime` starts MobTime if it isn't running.
+Any other command says "MobTime is not running" when it isn't.
+MobTime listens on 127.0.0.1 only, and the CLI finds it through the file `~/.mobtime-control`.
+An MCP server for AI agents, with the same commands, is planned.
+See `InternalDocuments/microfeatures/mcp-and-cli.md` for details.
+
 ## Build
 
 ### CI
@@ -76,13 +85,13 @@ graph to GitHub so Dependabot can alert on vulnerable Gradle dependencies.
 
 ### Package generation
 > MacOSX
-> ```./gradlew jpackage -PinstallerType=pkg```
+> ```mise run jpackage -- -PinstallerType=pkg```
 
 > Windows
-> ```gradlew.bat jpackage -PinstallerType=msi```
+> ```mise run jpackage -- -PinstallerType=msi```
 
 > Linux (Ubuntu)
-> ```./gradlew jpackage -PinstallerType=deb```
+> ```mise run jpackage -- -PinstallerType=deb```
 
 ## Releasing
 
@@ -98,7 +107,7 @@ with a version entered.
    installer version in `build.gradle` and the in-app version label at build
    time.
 3. Merge the release-notes update into `master`. To smoke-test the installers
-   first, download them from any branch build of the MobTime Build workflow.
+   first, download them from any branch build of the BuildAndTest workflow.
 4. Tag the release and push the tag to start the release:
 
    ```sh
@@ -107,7 +116,9 @@ with a version entered.
    ```
 
    Or run the MobTime Release workflow manually from the Actions tab and
-   enter the version (without the `v` prefix); it creates the tag for you.
+   enter the version (e.g. `1.8.0`, a leading `v` is accepted); it creates
+   the tag for you. The version must be a semantic version, otherwise the
+   workflow fails immediately.
 
 Update this file before tagging:
 
@@ -122,12 +133,15 @@ automatically: the workflow passes the tag version to Gradle
 the UI. For local builds the version falls back to the default in
 `build.gradle` (or `MOBTIME_VERSION` if set).
 
-The workflow creates the public GitHub release using `release.md`, then builds
-and uploads the Linux DEB, Windows MSI, Intel Mac PKG, and Apple Silicon Mac
-PKG. Monitor the MobTime Release run in GitHub Actions and verify that all
-four installers appear on the release.
+The workflow creates a **draft** GitHub release using `release.md`. Each
+platform job then runs the test suite (`./gradlew build`) and, only if the
+tests pass, builds and uploads its installer (Linux DEB, Windows MSI, Intel Mac
+PKG, Apple Silicon Mac PKG) to the draft. A final job publishes the release
+only when all four platform jobs succeed. Monitor the MobTime Release run in
+GitHub Actions and verify that all four installers appear on the release.
 
-The release becomes public before the installers finish building, so assets
-appear as each platform completes. If a job fails, rerun the failed job and
-verify its upload. Running the workflow again with the same version updates
-the existing release rather than creating a new version.
+If any test or build fails, the release stays a draft and is never public.
+Fix the problem and rerun the failed jobs (the publish job runs once they all
+pass), or delete the draft. Running the workflow again with the same version
+updates the existing release rather than creating a new version. The MobTime
+Build workflow also runs the tests on every pull request.

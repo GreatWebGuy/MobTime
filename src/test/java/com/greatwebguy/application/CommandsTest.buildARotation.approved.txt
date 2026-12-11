@@ -1,0 +1,39 @@
+> status
+Time left: 07:00
+Timer: stopped
+Typer: nobody
+Talker: nobody
+Next: nobody
+Turn length: 7 minutes
+Sound: on
+
+> people
+Nobody is in the rotation.
+
+> add-person Ann
+Added Ann.
+
+> add-person Bob
+Added Bob.
+
+> add-break
+Added a break.
+
+> add-person Cat
+Added Cat.
+
+> people
+1. Ann (typer)
+2. Bob
+3. break
+4. Cat
+
+> status
+Time left: 07:00
+Timer: stopped
+Typer: Ann
+Talker: Bob
+Next: Cat
+Turn length: 7 minutes
+Sound: on
+
