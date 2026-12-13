@@ -84,6 +84,14 @@ if (mobtimeVersion.startsWith('v')) {
 
 def installerTypeProvider = providers.gradleProperty('installerType')
 
+// macOS and MSI installers accept only one to three integers as the app
+// version, so jpackage gets the numeric core of a prerelease version (e.g.
+// 1.7.9 from 1.7.9-prerelease.2). The installer file is renamed afterwards to
+// carry the full version.
+String numericVersion = mobtimeVersion.replaceFirst(/[-+].*$/, '')
+boolean needsNumericVersion = installerTypeProvider.orNull in ['msi', 'pkg']
+String jpackageVersion = needsNumericVersion ? numericVersion : mobtimeVersion
+
 jlink {
     options = ['--strip-debug', '--compress', 'zip-6', '--no-header-files', '--no-man-pages']
     launcher {
@@ -91,7 +99,7 @@ jlink {
     }
     jpackage {
         installerName = "${fileName}"
-        appVersion = mobtimeVersion
+        appVersion = jpackageVersion
         installerOptions = [
             '--description', 'Mob Timer for Mob Programming',
             '--copyright', 'Copyright 2023 GreatWebGuy'
@@ -131,6 +139,17 @@ tasks.named('jpackage') {
     doFirst {
         if (!installerTypeProvider.present) {
             throw new GradleException('Specify an installer type with -PinstallerType=pkg, msi, deb, or rpm')
+        }
+    }
+    doLast {
+        if (needsNumericVersion && jpackageVersion != mobtimeVersion) {
+            String extension = installerTypeProvider.get()
+            File outputDir = layout.buildDirectory.dir('jpackage').get().asFile
+            File built = new File(outputDir, "${fileName}-${jpackageVersion}.${extension}")
+            File renamed = new File(outputDir, "${fileName}-${mobtimeVersion}.${extension}")
+            if (!built.renameTo(renamed)) {
+                throw new GradleException("Could not rename ${built} to ${renamed}")
+            }
         }
     }
 }
