@@ -108,7 +108,7 @@ jobs:
         shell: powershell
         env:
           VERSION: ${{ needs.create_release.outputs.version_semver }}
-        run: ./gradlew.bat jpackage -PinstallerType=msi -PmobtimeVersion=$env:VERSION
+        run: ./gradlew.bat jpackage -PinstallerType=msi "-PmobtimeVersion=$env:VERSION"
       - name: Upload
         uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         env:
