@@ -1,13 +1,16 @@
 version: 2
+# One weekly PR across both ecosystems instead of one per ecosystem,
+# so the 4-OS build matrix runs once per week, not twice.
+multi-ecosystem-groups:
+  all-updates:
+    schedule:
+      interval: "weekly"
 updates:
   - package-ecosystem: "gradle"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-updates"
     groups:
-      gradle-updates:
-        patterns:
-          - "*"
       gradle-security:
         applies-to: security-updates
         patterns:
@@ -18,12 +21,9 @@ updates:
         update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-updates"
     groups:
-      github-actions:
-        patterns:
-          - "*"
       github-actions-security:
         applies-to: security-updates
         patterns:
